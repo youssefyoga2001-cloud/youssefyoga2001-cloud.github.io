@@ -37,6 +37,14 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'sprite',
+    title: 'Sprite',
+    category: 'AI Commercial',
+    year: '2026',
+    src: 'videos/Sprite.mp4',
+    posterAt: 0.55,
+  },
+  {
     id: 'o3-sigma',
     title: 'O3 Sigma',
     category: 'Generative Film',
