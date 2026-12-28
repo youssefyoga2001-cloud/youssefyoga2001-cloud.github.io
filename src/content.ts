@@ -54,7 +54,7 @@ export type Category = {
 export const CATEGORIES: Category[] = [
   {
     slug: 'else',
-    title: 'Else',
+    title: 'Else Marketing Agency',
     blurb: 'Six AI films — five shot vertical, one widescreen.',
     projects: [
       {
@@ -102,7 +102,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'jyc',
-    title: 'JYC',
+    title: 'Jeddah Yacht Club',
     blurb: 'Seven short spots, widescreen except one vertical cut.',
     projects: [
       {
@@ -192,12 +192,12 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'qadsiah-club',
-    title: 'Qadsiah Club',
-    blurb: 'A vertical spot for Qadsiah Club.',
+    title: 'Al Qadsiah Club',
+    blurb: 'A vertical AI spot for the club’s social channels.',
     projects: [
       {
         id: 'qadsiah-club',
-        title: 'Qadsiah Club',
+        title: 'Al Qadsiah Club',
         year: '2026',
         src: 'videos/Qadsiah-Club.mp4',
         orientation: 'portrait',
