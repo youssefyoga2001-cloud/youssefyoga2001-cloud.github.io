@@ -1,50 +1,29 @@
-import { useRef, useState } from 'react'
-
 import { asset, posterFor, type Project } from '../content'
+import { useHoverPreview } from '../hooks/useHoverPreview'
 import { useInViewport } from '../hooks/useInViewport'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 export function ProjectTile({
   project,
   index,
+  subtitle,
   onOpen,
 }: {
   project: Project
   index: number
+  /** Falls back to the category the tile sits in when the clip has no label of its own. */
+  subtitle?: string
   onOpen: (project: Project) => void
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const hasFinePointer = useMediaQuery('(pointer: fine)')
   const { ref: articleRef, inViewport } = useInViewport<HTMLElement>()
-  const [playing, setPlaying] = useState(false)
-  // play() resolves asynchronously; without this the video can start after the pointer
-  // has already left the tile.
-  const hovering = useRef(false)
+  const { videoRef, playing, start, stop } = useHoverPreview()
 
-  const start = () => {
-    hovering.current = true
-    const video = videoRef.current
-    if (!video) return
-    video
-      .play()
-      .then(() => {
-        if (hovering.current) setPlaying(true)
-        else video.pause()
-      })
-      .catch(() => {})
-  }
-
-  const stop = () => {
-    hovering.current = false
-    const video = videoRef.current
-    if (!video) return
-    video.pause()
-    video.currentTime = 0
-    setPlaying(false)
-  }
+  const portrait = project.orientation === 'portrait'
+  const label = subtitle ?? project.category
 
   return (
-    <article ref={articleRef} className="group">
+    <article ref={articleRef} className="group mb-14 break-inside-avoid md:mb-20">
       <button
         type="button"
         onMouseEnter={hasFinePointer ? start : undefined}
@@ -55,18 +34,18 @@ export function ProjectTile({
           stop()
           onOpen(project)
         }}
-        aria-label={`Play ${project.title}, ${project.category}`}
+        aria-label={label ? `Play ${project.title}, ${label}` : `Play ${project.title}`}
         className="relative block w-full cursor-pointer overflow-hidden rounded-sm bg-neutral-900"
       >
-        <div className="aspect-video w-full">
+        <div className={`w-full ${portrait ? 'aspect-[9/16]' : 'aspect-video'}`}>
           {/* Poster paints immediately; the video fades over it once hover starts. */}
           <img
             src={posterFor(project)}
             alt=""
             loading={index < 2 ? 'eager' : 'lazy'}
             decoding="async"
-            width={1280}
-            height={720}
+            width={portrait ? 1080 : 1280}
+            height={portrait ? 1920 : 720}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {inViewport && (
@@ -122,7 +101,7 @@ export function ProjectTile({
           {project.year}
         </span>
       </div>
-      <p className="mt-1 text-[14px] text-white/60 sm:text-[16px]">{project.category}</p>
+      {label && <p className="mt-1 text-[14px] text-white/60 sm:text-[16px]">{label}</p>}
     </article>
   )
 }

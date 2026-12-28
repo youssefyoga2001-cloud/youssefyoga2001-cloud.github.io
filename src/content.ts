@@ -25,9 +25,18 @@ export const posterFor = (project: Project) => asset(project.src.replace(/\.mp4$
 export type Project = {
   id: string
   title: string
-  category: string
   year: string
   src: string
+  /**
+   * Shown under the tile title. Only the self-initiated pieces carry one; client clips
+   * take their heading from the category they sit in.
+   */
+  category?: string
+  /**
+   * Portrait clips get a 9:16 tile. Without this they would be cropped to a letterbox
+   * by the shared `object-cover`, throwing away most of the frame.
+   */
+  orientation?: 'portrait' | 'landscape'
   /**
    * Which point in the clip (0-1) the committed poster JPEG was taken from. Not read at
    * runtime — kept so posters can be regenerated from the same frame. See README.
@@ -35,60 +44,262 @@ export type Project = {
   posterAt?: number
 }
 
-export const PROJECTS: Project[] = [
+export type Category = {
+  slug: string
+  title: string
+  blurb: string
+  projects: Project[]
+}
+
+export const CATEGORIES: Category[] = [
   {
-    id: 'sprite',
-    title: 'Sprite',
-    category: 'AI Commercial',
-    year: '2026',
-    src: 'videos/Sprite.mp4',
-    posterAt: 0.55,
+    slug: 'else',
+    title: 'Else',
+    blurb: 'Six AI films — five shot vertical, one widescreen.',
+    projects: [
+      {
+        id: 'else-ai-film',
+        title: 'Else AI Film',
+        year: '2026',
+        src: 'videos/Else-AI-Film.mp4',
+        orientation: 'portrait',
+      },
+      {
+        id: 'else-bride',
+        title: 'Bride',
+        year: '2026',
+        src: 'videos/Else-Bride.mp4',
+        orientation: 'portrait',
+      },
+      {
+        id: 'else-vigilante',
+        title: 'Vigilante',
+        year: '2026',
+        src: 'videos/Else-Vigilante.mp4',
+        orientation: 'portrait',
+      },
+      {
+        id: 'else-mummy',
+        title: 'Mummy',
+        year: '2026',
+        src: 'videos/Else-Mummy.mp4',
+        orientation: 'portrait',
+      },
+      {
+        id: 'else-tailor',
+        title: 'Tailor',
+        year: '2026',
+        src: 'videos/Else-Tailor.mp4',
+      },
+      {
+        id: 'else-brief',
+        title: 'Else Brief',
+        year: '2026',
+        src: 'videos/Else-Brief.mp4',
+        orientation: 'portrait',
+      },
+    ],
   },
   {
-    id: 'o3-sigma',
-    title: 'O3 Sigma',
-    category: 'Generative Film',
-    year: '2026',
-    src: 'videos/O3-Sigma.mp4',
-    posterAt: 0.6,
+    slug: 'jyc',
+    title: 'JYC',
+    blurb: 'Seven short spots, widescreen except one vertical cut.',
+    projects: [
+      {
+        id: 'jyc-first-video',
+        title: 'First Video',
+        year: '2026',
+        src: 'videos/JYC-First-Video.mp4',
+      },
+      {
+        id: 'jyc-gorilla',
+        title: 'Gorilla',
+        year: '2026',
+        src: 'videos/JYC-Gorilla.mp4',
+      },
+      {
+        id: 'jyc-whale',
+        title: 'Whale',
+        year: '2026',
+        src: 'videos/JYC-Whale.mp4',
+      },
+      {
+        id: 'jyc-nawras',
+        title: 'Nawras',
+        year: '2026',
+        src: 'videos/JYC-Nawras.mp4',
+      },
+      {
+        id: 'jyc-art-dose',
+        title: 'Art Dose',
+        year: '2026',
+        src: 'videos/JYC-Art-Dose.mp4',
+      },
+      {
+        id: 'jyc-dinner-jazz',
+        title: 'Dinner Jazz',
+        year: '2026',
+        src: 'videos/JYC-Dinner-Jazz.mp4',
+      },
+      {
+        id: 'jyc-new-year',
+        title: 'New Year',
+        year: '2026',
+        src: 'videos/JYC-New-Year.mp4',
+        orientation: 'portrait',
+      },
+    ],
   },
   {
-    id: 'kowens',
-    title: 'Kowens',
-    category: 'AI Commercial',
-    year: '2026',
-    src: 'videos/Kowens.mp4',
-    posterAt: 0.6,
+    slug: 'b2b-businesses',
+    title: 'B2B Businesses',
+    blurb: 'Two long-form explainers, around two and a half minutes each.',
+    projects: [
+      {
+        id: 'b2b-5s-workplace-organization',
+        title: '5S Workplace Organization',
+        year: '2026',
+        src: 'videos/B2B-5S-Workplace-Organization.mp4',
+      },
+      {
+        id: 'b2b-ccr-process',
+        title: 'CCR Process',
+        year: '2026',
+        src: 'videos/B2B-CCR-Process.mp4',
+      },
+    ],
   },
   {
-    id: 'zeina-story',
-    title: 'Zeina Story',
-    category: 'AI Narrative',
-    year: '2026',
-    src: 'videos/Zeina-Story.mp4',
+    slug: 'rabbit',
+    title: 'Rabbit',
+    blurb: 'Two vertical product spots.',
+    projects: [
+      {
+        id: 'rabbit-scooter',
+        title: 'Scooter',
+        year: '2026',
+        src: 'videos/Rabbit-Scooter.mp4',
+        orientation: 'portrait',
+      },
+      {
+        id: 'rabbit-tesla',
+        title: 'Tesla',
+        year: '2026',
+        src: 'videos/Rabbit-Tesla.mp4',
+        orientation: 'portrait',
+      },
+    ],
   },
   {
-    id: 'bullshead',
-    title: 'Bullshead',
-    category: 'Product Film',
-    year: '2026',
-    src: 'videos/Bullshead.mp4',
+    slug: 'qadsiah-club',
+    title: 'Qadsiah Club',
+    blurb: 'A vertical spot for Qadsiah Club.',
+    projects: [
+      {
+        id: 'qadsiah-club',
+        title: 'Qadsiah Club',
+        year: '2026',
+        src: 'videos/Qadsiah-Club.mp4',
+        orientation: 'portrait',
+      },
+    ],
   },
   {
-    id: 'barraq',
-    title: 'Barraq',
-    category: 'Brand Campaign',
-    year: '2026',
-    src: 'videos/Barraq.mp4',
+    slug: 'fb-awards',
+    title: 'F&B Awards',
+    blurb: 'A vertical title piece for the F&B Awards.',
+    projects: [
+      {
+        id: 'fb-awards',
+        title: 'F&B Awards',
+        year: '2026',
+        src: 'videos/FB-Awards.mp4',
+        orientation: 'portrait',
+      },
+    ],
   },
   {
-    id: 'pharaohs-wear',
-    title: 'Pharaohs Wear',
-    category: 'AI Fashion Film',
-    year: '2026',
-    src: 'videos/Pharaohs-Wear.mp4',
+    slug: 'whipped-shower-foam',
+    title: 'Whipped Shower Foam',
+    blurb: 'A short vertical product spot.',
+    projects: [
+      {
+        id: 'whipped-shower-foam',
+        title: 'Whipped Shower Foam',
+        year: '2026',
+        src: 'videos/Whipped-Shower-Foam.mp4',
+        orientation: 'portrait',
+      },
+    ],
+  },
+  {
+    slug: 'self-projects',
+    title: 'Self Projects',
+    blurb: 'Work made for its own sake — commercials, films and fashion, self-directed.',
+    projects: [
+      {
+        id: 'sprite',
+        title: 'Sprite',
+        category: 'AI Commercial',
+        year: '2026',
+        src: 'videos/Sprite.mp4',
+        posterAt: 0.55,
+      },
+      {
+        id: 'o3-sigma',
+        title: 'O3 Sigma',
+        category: 'Generative Film',
+        year: '2026',
+        src: 'videos/O3-Sigma.mp4',
+        posterAt: 0.6,
+      },
+      {
+        id: 'kowens',
+        title: 'Kowens',
+        category: 'AI Commercial',
+        year: '2026',
+        src: 'videos/Kowens.mp4',
+        posterAt: 0.6,
+      },
+      {
+        id: 'zeina-story',
+        title: 'Zeina Story',
+        category: 'AI Narrative',
+        year: '2026',
+        src: 'videos/Zeina-Story.mp4',
+      },
+      {
+        id: 'bullshead',
+        title: 'Bullshead',
+        category: 'Product Film',
+        year: '2026',
+        src: 'videos/Bullshead.mp4',
+      },
+      {
+        id: 'barraq',
+        title: 'Barraq',
+        category: 'Brand Campaign',
+        year: '2026',
+        src: 'videos/Barraq.mp4',
+      },
+      {
+        id: 'pharaohs-wear',
+        title: 'Pharaohs Wear',
+        category: 'AI Fashion Film',
+        year: '2026',
+        src: 'videos/Pharaohs-Wear.mp4',
+      },
+    ],
   },
 ]
+
+export const findCategory = (slug: string) =>
+  CATEGORIES.find((category) => category.slug === slug) ?? null
+
+export const TOTAL_PROJECTS = CATEGORIES.reduce(
+  (total, category) => total + category.projects.length,
+  0,
+)
 
 export const SERVICES = [
   'Generative Video',

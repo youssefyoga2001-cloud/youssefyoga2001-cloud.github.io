@@ -8,9 +8,12 @@ import { asset, posterFor, type Project } from '../content'
 // here goes through onClose, so React state is always the source of truth.
 export function ProjectModal({
   project,
+  subtitle,
   onClose,
 }: {
   project: Project | null
+  /** Falls back to the category the clip sits in when it has no label of its own. */
+  subtitle?: string
   onClose: () => void
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
@@ -61,13 +64,15 @@ export function ProjectModal({
 
   if (!project) return null
 
+  const label = subtitle ?? project.category
+
   // Portalled to the body: the projects section sets `z-1`, which would otherwise trap
   // this overlay in a stacking context below the fixed navbar.
   return createPortal(
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.title} — ${project.category}`}
+      aria-label={label ? `${project.title} — ${label}` : project.title}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -83,7 +88,7 @@ export function ProjectModal({
               {project.title}
             </h2>
             <p className="mt-1 text-[14px] text-white/60 sm:text-[16px]">
-              {project.category} &middot; {project.year}
+              {label ? `${label} · ${project.year}` : project.year}
             </p>
           </div>
 

@@ -1,14 +1,7 @@
-import { useCallback, useState } from 'react'
-
-import { PROJECTS, type Project } from '../content'
-import { ProjectModal } from './ProjectModal'
-import { ProjectTile } from './ProjectTile'
+import { CATEGORIES, TOTAL_PROJECTS } from '../content'
+import { CategoryCard } from './CategoryCard'
 
 export function Work() {
-  const [active, setActive] = useState<Project | null>(null)
-  // Stable so the modal's focus/scroll-lock effect does not re-run on every render.
-  const close = useCallback(() => setActive(null), [])
-
   return (
     <section
       id="projects"
@@ -23,23 +16,16 @@ export function Work() {
             Projects
           </h2>
           <span className="shrink-0 text-[14px] tabular-nums text-white/50 sm:text-[16px]">
-            {PROJECTS.length} projects
+            {CATEGORIES.length} categories &middot; {TOTAL_PROJECTS} films
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-20">
-          {PROJECTS.map((project, index) => (
-            <ProjectTile
-              key={project.id}
-              project={project}
-              index={index}
-              onOpen={setActive}
-            />
+          {CATEGORIES.map((category, index) => (
+            <CategoryCard key={category.slug} category={category} index={index} />
           ))}
         </div>
       </div>
-
-      <ProjectModal project={active} onClose={close} />
     </section>
   )
 }
