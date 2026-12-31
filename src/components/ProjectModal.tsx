@@ -76,18 +76,15 @@ export function ProjectModal({
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-3 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/92 px-3 backdrop-blur-sm"
     >
       <div ref={panelRef} className="flex max-h-[92dvh] w-full max-w-[1200px] flex-col gap-4">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <h2
-              className="text-[24px] tracking-tight text-white sm:text-[32px]"
-              style={{ fontFamily: 'var(--font-heading)' }}
-            >
+            <h2 className="font-display text-[22px] tracking-[0.07em] text-ivory sm:text-[30px]">
               {project.title}
             </h2>
-            <p className="mt-1 text-[14px] text-white/60 sm:text-[16px]">
+            <p className="mt-2 font-display text-[10px] uppercase tracking-[0.24em] text-gold">
               {label ? `${label} · ${project.year}` : project.year}
             </p>
           </div>
@@ -97,7 +94,7 @@ export function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close video"
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/30 text-white transition-colors duration-200 hover:bg-white hover:text-black"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-gold/40 text-gold transition-colors duration-200 hover:border-blood hover:bg-blood hover:text-ivory"
           >
             <svg
               width="16"
@@ -121,7 +118,7 @@ export function ProjectModal({
           autoPlay
           playsInline
           preload="auto"
-          className="max-h-[calc(92dvh-6rem)] w-full min-h-0 rounded-sm bg-black object-contain"
+          className="max-h-[calc(92dvh-6rem)] w-full min-h-0 border border-ivory/10 bg-pitch object-contain"
         />
       </div>
     </div>,

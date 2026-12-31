@@ -1,4 +1,4 @@
-import { asset, posterFor, type Project } from '../content'
+import { asset, dimsFor, posterFor, type Project } from '../content'
 import { useHoverPreview } from '../hooks/useHoverPreview'
 import { useInViewport } from '../hooks/useInViewport'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -19,11 +19,14 @@ export function ProjectTile({
   const { ref: articleRef, inViewport } = useInViewport<HTMLElement>()
   const { videoRef, playing, start, stop } = useHoverPreview()
 
-  const portrait = project.orientation === 'portrait'
   const label = subtitle ?? project.category
+  // The box takes the clip's own ratio, so the poster is shown whole — no crop and no
+  // letterbox. object-contain then holds even if a poster is ever regenerated at a
+  // ratio that no longer matches its clip.
+  const [width, height] = dimsFor(project)
 
   return (
-    <article ref={articleRef} className="group mb-14 break-inside-avoid md:mb-20">
+    <article ref={articleRef} className="group mb-12 break-inside-avoid md:mb-16">
       <button
         type="button"
         onMouseEnter={hasFinePointer ? start : undefined}
@@ -35,18 +38,18 @@ export function ProjectTile({
           onOpen(project)
         }}
         aria-label={label ? `Play ${project.title}, ${label}` : `Play ${project.title}`}
-        className="relative block w-full cursor-pointer overflow-hidden rounded-sm bg-neutral-900"
+        className="relative block w-full cursor-pointer overflow-hidden border border-ivory/10 bg-pitch transition-colors duration-500 group-hover:border-gold/30"
       >
-        <div className={`w-full ${portrait ? 'aspect-[9/16]' : 'aspect-video'}`}>
+        <div className="w-full" style={{ aspectRatio: `${width} / ${height}` }}>
           {/* Poster paints immediately; the video fades over it once hover starts. */}
           <img
             src={posterFor(project)}
             alt=""
             loading={index < 2 ? 'eager' : 'lazy'}
             decoding="async"
-            width={portrait ? 1080 : 1280}
-            height={portrait ? 1920 : 720}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            width={width}
+            height={height}
+            className="h-full w-full object-contain brightness-[0.82] transition-[filter] duration-700 group-hover:brightness-100"
           />
           {inViewport && (
             <video
@@ -58,7 +61,7 @@ export function ProjectTile({
               playsInline
               // Cheap on these faststart files: ~0.5s of video, not the whole thing.
               preload="metadata"
-              className={`absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-[1.03] ${
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
                 playing ? 'opacity-100' : 'opacity-0'
               }`}
             />
@@ -67,41 +70,40 @@ export function ProjectTile({
 
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-black/10 transition-opacity duration-300 ${
+          className={`pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-2 border border-gold/40 bg-obsidian/75 px-3 py-[6px] font-display text-[10px] uppercase tracking-[0.2em] text-gold transition-opacity duration-300 ${
             playing ? 'opacity-0' : 'opacity-100'
           }`}
-        />
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-4 top-4 text-[13px] tabular-nums text-white/70"
         >
-          {String(index + 1).padStart(2, '0')}
-        </span>
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/50 bg-black/40 px-3 py-1 text-[12px] text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-white group-hover:text-black"
-        >
-          <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor">
+          <svg width="8" height="9" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true">
             <path d="M0 0l9 5-9 5z" />
           </svg>
           Play
         </span>
       </button>
 
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h3
-          className="text-[22px] tracking-tight text-white sm:text-[28px]"
-          style={{ fontFamily: 'var(--font-heading)' }}
-        >
-          {project.title}
-        </h3>
-        <span className="shrink-0 text-[13px] tabular-nums text-white/50 sm:text-[15px]">
-          {project.year}
-        </span>
+      <div className="mt-5">
+        <div
+          aria-hidden="true"
+          className="h-px w-8 bg-blood transition-all duration-500 group-hover:w-20"
+        />
+        {/*
+          The index sits here rather than over the poster: gold on a bright frame fell
+          well under a readable contrast, and no scrim fixed that without muddying the
+          image.
+        */}
+        <div className="mt-4 flex items-baseline gap-4">
+          <span className="shrink-0 font-display text-[10px] tabular-nums tracking-[0.3em] text-gold">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3 className="flex-1 font-display text-[19px] tracking-[0.07em] text-ivory sm:text-[22px]">
+            {project.title}
+          </h3>
+          <span className="shrink-0 font-display text-[10px] tabular-nums tracking-[0.22em] text-stone">
+            {project.year}
+          </span>
+        </div>
+        {label && <p className="mt-1 text-[16px] font-light text-stone sm:text-[17px]">{label}</p>}
       </div>
-      {label && <p className="mt-1 text-[14px] text-white/60 sm:text-[16px]">{label}</p>}
     </article>
   )
 }

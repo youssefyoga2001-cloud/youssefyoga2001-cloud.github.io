@@ -1,14 +1,19 @@
 export const SITE = {
+  /** The brand. `name` is the person behind it, used where the writing is personal. */
+  brand: 'JOEYES',
   name: 'Youssef Mohamed',
-  logo: 'Youssef’s portfolio',
+  logo: 'JOEYES',
   email: 'youssefyoga2001@gmail.com',
   phone: '+201068411731',
   phoneDisplay: '+20 106 841 1731',
-  role: 'AI Artist',
+  role: 'AI Visual Artist',
 }
 
+/** The brand's five words, set as a band under the hero. */
+export const KEYWORDS = ['Authority', 'Instinct', 'Creation', 'Rebellion', 'Mastery']
+
 export const NAV_LINKS = [
-  { label: 'Projects', href: '#projects' },
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -309,3 +314,51 @@ export const SERVICES = [
   'Compositing & Cleanup',
   'Sound Design',
 ]
+
+/**
+ * True pixel dimensions of every clip, probed from the files themselves.
+ *
+ * Tiles size their box from these so each poster is shown whole. A fixed 16:9 box
+ * cropped the 9:16 films down to a letterbox, and the landscape clips are not all
+ * exactly 16:9 either — Else-Tailor is 1920x1072. Regenerate with
+ * `bash scripts/dimensions.sh` after adding a clip.
+ */
+export const DIMENSIONS: Record<string, readonly [number, number]> = {
+  'videos/B2B-5S-Workplace-Organization.mp4': [1920, 1080],
+  'videos/B2B-CCR-Process.mp4': [1920, 1080],
+  'videos/Barraq.mp4': [1920, 1080],
+  'videos/Bullshead.mp4': [1920, 1080],
+  'videos/Else-AI-Film.mp4': [1080, 1920],
+  'videos/Else-Bride.mp4': [1080, 1920],
+  'videos/Else-Brief.mp4': [1080, 1920],
+  'videos/Else-Mummy.mp4': [1080, 1920],
+  'videos/Else-Tailor.mp4': [1920, 1072],
+  'videos/Else-Vigilante.mp4': [1080, 1920],
+  'videos/FB-Awards.mp4': [720, 1280],
+  'videos/JYC-Art-Dose.mp4': [1280, 720],
+  'videos/JYC-Dinner-Jazz.mp4': [1280, 720],
+  'videos/JYC-First-Video.mp4': [1920, 1080],
+  'videos/JYC-Gorilla.mp4': [1280, 720],
+  'videos/JYC-Nawras.mp4': [1280, 720],
+  'videos/JYC-New-Year.mp4': [1080, 1920],
+  'videos/JYC-Whale.mp4': [1920, 1080],
+  'videos/Kowens.mp4': [1920, 1080],
+  'videos/O3-Sigma.mp4': [1920, 1080],
+  'videos/Pharaohs-Wear.mp4': [1920, 1080],
+  'videos/Qadsiah-Club.mp4': [1080, 1920],
+  'videos/Rabbit-Scooter.mp4': [720, 1280],
+  'videos/Rabbit-Tesla.mp4': [1080, 1920],
+  'videos/Sprite.mp4': [1920, 1080],
+  'videos/Whipped-Shower-Foam.mp4': [720, 1280],
+  'videos/Zeina-Story.mp4': [1920, 1080],
+}
+
+/** Falls back to 16:9 for a clip missing from the map, rather than collapsing the tile. */
+export const dimsFor = (project: Project): readonly [number, number] =>
+  DIMENSIONS[project.src] ?? [1920, 1080]
+
+/** `width / height`, for the tile's `aspect-ratio`. */
+export const ratioFor = (project: Project) => {
+  const [width, height] = dimsFor(project)
+  return width / height
+}

@@ -1,20 +1,58 @@
 @import 'tailwindcss';
 
-:root {
-  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+/*
+  JOEYES brand tokens. Registered with @theme so they become real Tailwind utilities
+  (bg-obsidian, text-ivory, border-gold, font-display …) rather than arbitrary values
+  scattered through the markup.
+
+  On blood (#6B0F14) against obsidian: that pair measures 1.4:1, far under the 4.5:1
+  text needs. Blood is therefore a *decorative* colour only — rules, glows, seals and
+  fills. Ivory (16.3:1), stone (5.5:1) and gold (6.2:1) carry every piece of text.
+*/
+@theme {
+  --color-obsidian: #0b0b0b;
+  --color-pitch: #070707;
+  --color-blood: #6b0f14;
+  --color-ember: #8e1218;
+  --color-stone: #8a8985;
+  --color-ash: #b6b2ab;
+  --color-ivory: #e5e0d8;
+  --color-gold: #b08a57;
+  /* Ornaments only (the keyword sparkles): brighter than blood so a 10px glyph still reads. */
+  --color-flare: #c0252c;
+
+  --font-display: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background: #000;
+  background: #0b0b0b;
 }
 
 body {
   font-family: var(--font-body);
-  background: #000;
-  color: #fff;
+  background: #0b0b0b;
+  color: #e5e0d8;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #6b0f14;
+  color: #e5e0d8;
+}
+
+/*
+  Display type is set wide on purpose — Cinzel is a Trajan-style inscriptional face, and
+  it reads as carved rather than typed only with the letterspacing opened up. The capital
+  tracking leaves a trailing space on the last glyph, which text-indent pays back so
+  centred headings stay optically centred.
+*/
+.brand-type {
+  font-family: var(--font-display);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
 }
 
 @keyframes blink {
@@ -27,8 +65,21 @@ body {
   }
 }
 
+/* Slow drift behind the hero, so the red glow breathes rather than sitting still. */
+@keyframes emberDrift {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate3d(0, -2%, 0) scale(1.06);
+  }
+}
+
 :where(a, button):focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #b08a57;
   outline-offset: 3px;
   border-radius: 2px;
 }
