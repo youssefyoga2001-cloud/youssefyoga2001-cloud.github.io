@@ -72,7 +72,7 @@ export function ProjectModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={label ? `${project.title} — ${label}` : project.title}
+      aria-label={label ? `${project.title}, ${label}` : project.title}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}

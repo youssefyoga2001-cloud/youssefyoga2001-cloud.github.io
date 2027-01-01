@@ -42,14 +42,14 @@ export function About() {
             </h2>
 
             <p className="mt-9 max-w-[52ch] text-[19px] font-light leading-relaxed text-ash sm:text-[22px]">
-              I&rsquo;m {SITE.name} &mdash; {SITE.brand}. I make films that could not have
-              been shot, working with generative models the way a director works with a
-              crew: casting characters, setting the light, running takes until the frame
-              says what it should.
+              I&rsquo;m {SITE.name}, the artist behind {SITE.brand}. I make films that
+              could not have been shot, working with generative models the way a director
+              works with a crew: casting characters, setting the light, running takes
+              until the frame says what it should.
             </p>
 
             <p className="mt-6 max-w-[52ch] text-[17px] font-light leading-relaxed text-stone sm:text-[19px]">
-              The models get you an image. The work is everything after &mdash; holding a
+              The models get you an image. The work is everything after: holding a
               character&rsquo;s face steady across a cut, grading a sequence into one world,
               finishing with sound so it plays as a film rather than a demo. First concept
               to final master, one pair of hands.

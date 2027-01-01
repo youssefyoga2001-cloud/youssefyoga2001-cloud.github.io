@@ -150,7 +150,7 @@ export function Hero() {
         </div>
 
         <p className="mt-6 max-w-[34ch] text-center text-[19px] font-light italic leading-relaxed text-ash sm:text-[23px]">
-          Dark, elegant, cinematic. Worlds built frame by frame — directed like film, not
+          Dark, elegant, cinematic. Worlds built frame by frame, directed like film, not
           generated like noise.
         </p>
 

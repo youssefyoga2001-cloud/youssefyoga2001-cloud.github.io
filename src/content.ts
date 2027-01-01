@@ -60,7 +60,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'else',
     title: 'Else Marketing Agency',
-    blurb: 'Six AI films — five shot vertical, one widescreen.',
+    blurb: 'Six AI films. Five shot vertical, one widescreen.',
     projects: [
       {
         id: 'else-ai-film',
@@ -240,7 +240,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'self-projects',
     title: 'Self Projects',
-    blurb: 'Work made for its own sake — commercials, films and fashion, self-directed.',
+    blurb: 'Work made for its own sake. Commercials, films and fashion, self-directed.',
     projects: [
       {
         id: 'sprite',
